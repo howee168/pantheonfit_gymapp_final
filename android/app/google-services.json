@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "261234139259",
+    "project_id": "claude-gym-52e90",
+    "storage_bucket": "claude-gym-52e90.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:261234139259:android:316ae14ae6496d7cc482de",
+        "android_client_info": {
+          "package_name": "com.example.calude_gym"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCQlyd4zfH5W7oGjbhcgS_TjWItQEOEos"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:261234139259:android:c251709fcaba901ac482de",
+        "android_client_info": {
+          "package_name": "com.pantheonfit.gymapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCQlyd4zfH5W7oGjbhcgS_TjWItQEOEos"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
