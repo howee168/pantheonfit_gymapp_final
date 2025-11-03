@@ -1,4 +1,4 @@
-// lib/screens/onboarding/onboarding_screen.dart
+// lib/screens/onboarding/onboarding_screen.dart - COMPLETE FIXED VERSION
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -13,33 +13,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  // Onboarding selections
   static const int _minAge = 13;
   static const int _maxAge = 120;
-
   static const int _minHeightCm = 50;
   static const int _maxHeightCm = 300;
-
-  static const int _minFeet = 3; // realistic human range
+  static const int _minFeet = 3;
   static const int _maxFeet = 8;
-
   static const int _minWeightKg = 20;
   static const int _maxWeightKg = 500;
-  static const int _minWeightLb = 44; // ~20kg
-  static const int _maxWeightLb = 1102; // ~500kg
+  static const int _minWeightLb = 44;
+  static const int _maxWeightLb = 1102;
 
   int _selectedAge = 25;
-
-  String _heightUnit = 'cm'; // 'cm' | 'ft'
+  String _heightUnit = 'cm';
   int _selectedHeightCm = 170;
   int _selectedHeightFeet = 5;
   int _selectedHeightInches = 7;
-
-  String _weightUnit = 'kg'; // 'kg' | 'lb'
+  String _weightUnit = 'kg';
   int _selectedWeightKg = 70;
   int _selectedWeightLb = 154;
 
-  // Pickers/controllers
   late FixedExtentScrollController _ageScrollController;
   late FixedExtentScrollController _heightCmScrollController;
   late FixedExtentScrollController _heightFeetScrollController;
@@ -86,7 +79,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Expanded(
               child: PageView(
                 controller: _pageController,
-                physics: NeverScrollableScrollPhysics(), // Disable swipe
+                physics: NeverScrollableScrollPhysics(),
                 onPageChanged: (int page) {
                   setState(() => _currentPage = page);
                 },
@@ -110,6 +103,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildProgressBar() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       child: Column(
@@ -131,7 +126,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Expanded(
                 child: LinearProgressIndicator(
                   value: (_currentPage + 1) / 8,
-                  backgroundColor: Colors.grey[200],
+                  backgroundColor: isDark ? Colors.grey[700] : Colors.grey[200],
                   valueColor: AlwaysStoppedAnimation<Color>(
                     Theme.of(context).primaryColor,
                   ),
@@ -144,11 +139,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           SizedBox(height: 8),
           Text(
             'Step ${_currentPage + 1} of 8',
-            style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-            ),
+            style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
       ),
@@ -186,6 +177,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildHealthDisclaimerPage() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return SingleChildScrollView(
       padding: EdgeInsets.all(24),
       child: Column(
@@ -230,7 +223,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Container(
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.red.withOpacity(0.1),
+              color: Colors.red.withOpacity(isDark ? 0.2 : 0.1),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.red.withOpacity(0.3)),
             ),
@@ -241,7 +234,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Expanded(
                   child: Text(
                     'By continuing, you acknowledge that you have read and understood this disclaimer.',
-                    style: TextStyle(fontSize: 12),
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
               ],
@@ -253,6 +246,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildAgePage() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Padding(
       padding: EdgeInsets.all(24),
       child: Column(
@@ -266,10 +261,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           SizedBox(height: 12),
           Text(
             'This helps us tailor your workout intensity',
-            style: TextStyle(
-              color: Colors.grey[600],
-              fontSize: 16,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium,
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 32),
@@ -290,19 +282,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   Center(
                     child: Text(
                       '$i',
-                      style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).textTheme.bodyLarge?.color,
+                      ),
                     ),
                   ),
               ],
             ),
           ),
           SizedBox(height: 8),
-          Text('years', style: TextStyle(color: Colors.grey[600])),
+          Text('years', style: Theme.of(context).textTheme.bodyMedium),
           SizedBox(height: 24),
           Container(
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.blue.withOpacity(0.1),
+              color: Colors.blue.withOpacity(isDark ? 0.2 : 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -312,7 +308,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Expanded(
                   child: Text(
                     'Your age helps us recommend appropriate exercise intensity',
-                    style: TextStyle(fontSize: 13),
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
               ],
@@ -324,6 +320,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildHeightPage() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Padding(
       padding: EdgeInsets.all(24),
       child: Column(
@@ -338,7 +336,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           SizedBox(height: 8),
           Text(
             'Choose your preferred unit',
-            style: TextStyle(color: Colors.grey[600]),
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           SizedBox(height: 16),
           ToggleButtons(
@@ -347,6 +345,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               _heightUnit == 'ft',
             ],
             borderRadius: BorderRadius.circular(12),
+            selectedColor: Colors.white,
+            fillColor: Theme.of(context).primaryColor,
+            color: Theme.of(context).textTheme.bodyLarge?.color,
             onPressed: (index) {
               setState(() {
                 _heightUnit = index == 0 ? 'cm' : 'ft';
@@ -376,7 +377,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     Center(
                       child: Text(
                         '$i',
-                        style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).textTheme.bodyLarge?.color,
+                        ),
                       ),
                     ),
                 ],
@@ -404,7 +409,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Center(
                           child: Text(
                             '$f ft',
-                            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(context).textTheme.bodyLarge?.color,
+                            ),
                           ),
                         ),
                     ],
@@ -429,7 +438,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Center(
                           child: Text(
                             '$inch in',
-                            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(context).textTheme.bodyLarge?.color,
+                            ),
                           ),
                         ),
                     ],
@@ -440,13 +453,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           SizedBox(height: 8),
           Text(
             _heightUnit == 'cm' ? 'centimeters' : 'feet & inches',
-            style: TextStyle(color: Colors.grey[600]),
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           SizedBox(height: 24),
           Container(
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.blue.withOpacity(0.1),
+              color: Colors.blue.withOpacity(isDark ? 0.2 : 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -456,7 +469,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Expanded(
                   child: Text(
                     'Height helps us calculate your BMI and calorie needs',
-                    style: TextStyle(fontSize: 13),
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
               ],
@@ -468,6 +481,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildWeightPage() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final int min = _weightUnit == 'kg' ? _minWeightKg : _minWeightLb;
     final int max = _weightUnit == 'kg' ? _maxWeightKg : _maxWeightLb;
     int currentIndex = _weightUnit == 'kg'
@@ -486,7 +500,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 8),
-          Text('Choose your preferred unit', style: TextStyle(color: Colors.grey[600])),
+          Text('Choose your preferred unit', style: Theme.of(context).textTheme.bodyMedium),
           SizedBox(height: 16),
           ToggleButtons(
             isSelected: [
@@ -494,10 +508,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               _weightUnit == 'lb',
             ],
             borderRadius: BorderRadius.circular(12),
+            selectedColor: Colors.white,
+            fillColor: Theme.of(context).primaryColor,
+            color: Theme.of(context).textTheme.bodyLarge?.color,
             onPressed: (index) {
               setState(() {
                 _weightUnit = index == 0 ? 'kg' : 'lb';
-                // Jump to the corresponding selected value index in new unit
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   final int page = _weightUnit == 'kg'
                       ? (_selectedWeightKg - _minWeightKg)
@@ -538,9 +554,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     style: TextStyle(
                       fontSize: isSelected ? 26 : 20,
                       fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                      color: isSelected ? Theme.of(context).primaryColor : Colors.grey[600],
+                      color: isSelected
+                          ? Theme.of(context).primaryColor
+                          : Theme.of(context).textTheme.bodyMedium?.color,
                     ),
-                    child: Text('$value ${_weightUnit}'),
+                    child: Text('$value $_weightUnit'),
                   ),
                 );
               },
@@ -550,7 +568,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Container(
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.blue.withOpacity(0.1),
+              color: Colors.blue.withOpacity(isDark ? 0.2 : 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -560,7 +578,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Expanded(
                   child: Text(
                     'Track your progress over time with regular weigh-ins',
-                    style: TextStyle(fontSize: 13),
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
               ],
@@ -572,6 +590,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildGoalPage() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Padding(
       padding: EdgeInsets.all(24),
       child: Column(
@@ -585,9 +605,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           SizedBox(height: 8),
           Text(
             'Select one or more goals',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Colors.grey[600],
-            ),
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           SizedBox(height: 24),
           Expanded(
@@ -616,7 +634,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     decoration: BoxDecoration(
                       color: isSelected
                           ? Theme.of(context).primaryColor
-                          : Colors.grey[200],
+                          : (isDark ? Colors.grey[800] : Colors.grey[200]),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isSelected
@@ -639,7 +657,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           Text(
                             goal,
                             style: TextStyle(
-                              color: isSelected ? Colors.white : Colors.black87,
+                              color: isSelected
+                                  ? Colors.white
+                                  : Theme.of(context).textTheme.bodyLarge?.color,
                               fontWeight: FontWeight.w600,
                               fontSize: 14,
                             ),
@@ -659,6 +679,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildLevelPage() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Padding(
       padding: EdgeInsets.all(24),
       child: Column(
@@ -672,9 +694,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           SizedBox(height: 8),
           Text(
             'Be honest - we\'ll adjust difficulty accordingly',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Colors.grey[600],
-            ),
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           SizedBox(height: 32),
           ..._levels.map((level) => Padding(
@@ -686,7 +706,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 decoration: BoxDecoration(
                   color: _selectedLevel == level
                       ? Theme.of(context).primaryColor
-                      : Colors.grey[200],
+                      : (isDark ? Colors.grey[800] : Colors.grey[200]),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: _selectedLevel == level
@@ -699,7 +719,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   children: [
                     Icon(
                       _getLevelIcon(level),
-                      color: _selectedLevel == level ? Colors.white : Colors.black87,
+                      color: _selectedLevel == level
+                          ? Colors.white
+                          : Theme.of(context).iconTheme.color,
                     ),
                     SizedBox(width: 16),
                     Expanded(
@@ -711,7 +733,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w600,
-                              color: _selectedLevel == level ? Colors.white : Colors.black87,
+                              color: _selectedLevel == level
+                                  ? Colors.white
+                                  : Theme.of(context).textTheme.bodyLarge?.color,
                             ),
                           ),
                           Text(
@@ -720,7 +744,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               fontSize: 14,
                               color: _selectedLevel == level
                                   ? Colors.white.withOpacity(0.9)
-                                  : Colors.grey[600],
+                                  : Theme.of(context).textTheme.bodyMedium?.color,
                             ),
                           ),
                         ],
@@ -742,8 +766,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildSchedulePage() {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Padding(
-      padding: EdgeInsets.all(5),
+      padding: EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -751,15 +777,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Text(
             'Workout Schedule',
             style: Theme.of(context).textTheme.headlineMedium,
-            textAlign: TextAlign.center,
           ),
-          
           SizedBox(height: 8),
           Text(
             'Select your preferred workout days',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: Colors.grey[600],
-            ),
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           SizedBox(height: 32),
           Wrap(
@@ -783,7 +805,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   decoration: BoxDecoration(
                     color: isSelected
                         ? Theme.of(context).primaryColor
-                        : Colors.grey[200],
+                        : (isDark ? Colors.grey[800] : Colors.grey[200]),
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isSelected
@@ -806,7 +828,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Text(
                           day,
                           style: TextStyle(
-                            color: isSelected ? Colors.white : Colors.black87,
+                            color: isSelected
+                                ? Colors.white
+                                : Theme.of(context).textTheme.bodyLarge?.color,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -821,7 +845,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           Container(
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.blue.withOpacity(0.1),
+              color: Colors.blue.withOpacity(isDark ? 0.2 : 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -831,7 +855,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Expanded(
                   child: Text(
                     'We recommend at least 3-4 workout days per week for best results.',
-                    style: TextStyle(fontSize: 13),
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
               ],
@@ -844,14 +868,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _buildBottomNavigation() {
     final isLastPage = _currentPage == 7;
-    
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       padding: EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withOpacity(isDark ? 0.3 : 0.05),
             blurRadius: 10,
             offset: Offset(0, -2),
           ),
@@ -881,20 +906,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ),
               child: _isLoading
                   ? SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                      ),
-                    )
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                ),
+              )
                   : Text(
-                      isLastPage ? 'Complete Setup' : 'Continue',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                isLastPage ? 'Complete Setup' : 'Continue',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ),
         ],
@@ -907,7 +932,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       children: [
         Icon(icon, color: Theme.of(context).primaryColor),
         SizedBox(width: 16),
-        Text(text, style: TextStyle(fontSize: 16)),
+        Text(text, style: Theme.of(context).textTheme.bodyLarge),
       ],
     );
   }
@@ -918,12 +943,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       children: [
         Text(
           title,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         SizedBox(height: 4),
         Text(
           description,
-          style: TextStyle(color: Colors.grey[700]),
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
       ],
     );
@@ -958,7 +985,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _validateCurrentPage() {
     switch (_currentPage) {
       case 2: // Age
-        return true; // Wheel picker ensures valid selection
+        return true;
       case 3: // Height
         final heightCm = _calculateHeightInCm();
         if (heightCm < _minHeightCm || heightCm > _maxHeightCm) {

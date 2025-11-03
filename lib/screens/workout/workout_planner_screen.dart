@@ -120,6 +120,9 @@ class _WorkoutPlannerScreenState extends State<WorkoutPlannerScreen>
         ],
         bottom: TabBar(
           controller: _tabController,
+          labelColor: Theme.of(context).appBarTheme.foregroundColor ?? Colors.white,
+          unselectedLabelColor: (Theme.of(context).appBarTheme.foregroundColor ?? Colors.white).withOpacity(0.6),
+          indicatorColor: Theme.of(context).appBarTheme.foregroundColor ?? Colors.white,
           tabs: [
             Tab(text: 'My Workouts', icon: Icon(Icons.bookmark, size: 20)),
             Tab(text: 'Create New', icon: Icon(Icons.add_circle, size: 20)),
